@@ -1,0 +1,57 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+struct SalesRecord {
+    char month[10];
+    float amount;
+};
+
+int main() {
+    SalesRecord sales[12];
+    ofstream outputFile;
+    ifstream inputFile;
+    float totalSales = 0, averageSales;
+    int i;
+
+    for (i = 0; i < 12; i++) {
+        cout << "Enter sales data for month " << i + 1 << ":" << endl;
+        cout << "Month: ";
+        cin >> sales[i].month;
+        cout << "Sales amount: ";
+        cin >> sales[i].amount;
+        totalSales += sales[i].amount;
+    }
+
+    outputFile.open("sales_data.txt");
+    if (outputFile.is_open()) {
+        for (i = 0; i < 12; i++) {
+            outputFile << sales[i].month << " " << sales[i].amount << endl;
+        }
+        outputFile.close();
+        cout << "Sales data written to sales_data.txt" << endl;
+    } else {
+        cout << "Error opening file for writing!" << endl;
+        return 1;
+    }
+
+    averageSales = totalSales / 12;
+
+    inputFile.open("sales_data.txt");
+    if (inputFile.is_open()) {
+        cout << "\nMonths with sales above the yearly average of ₹" << averageSales << ":" << endl;
+        for (i = 0; i < 12; i++) {
+            inputFile >> sales[i].month >> sales[i].amount;
+            if (sales[i].amount > averageSales) {
+                cout << sales[i].month << ": " << sales[i].amount << endl;
+            }
+        }
+        inputFile.close();
+    } else {
+        cout << "Error opening file for reading!" << endl;
+        return 1;
+    }
+
+    return 0;
+}
+

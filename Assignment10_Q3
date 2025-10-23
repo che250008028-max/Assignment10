@@ -1,0 +1,79 @@
+#include <iostream>
+using namespace std;
+
+struct Employee {
+    int id;
+    char name[50];
+    float salary;
+};
+
+int main() {
+    Employee employees[2];
+    int choice, searchId, found, i;
+    float increase;
+
+    for (i = 0; i < 10; i++) {
+        cout << "Enter details for employee " << i + 1 << ":\n";
+        cout << "ID: ";
+        cin >> employees[i].id;
+        cout << "Name: ";
+        cin >> employees[i].name;
+        cout << "Salary: ";
+        cin >> employees[i].salary;
+    }
+
+    do {
+        cout << "\nMenu:\n";
+        cout << "1. Display all employee details\n";
+        cout << "2. Search for an employee by ID\n";
+        cout << "3. Increase salary of employees earning less than 30,000 by 10%\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "\nEmployee Details:\n";
+                for (i = 0; i < 10; i++) {
+                    cout << "ID: " << employees[i].id << ", Name: " << employees[i].name << ", Salary: " << employees[i].salary << endl;
+                }
+                break;
+
+            case 2:
+                cout << "Enter the employee ID to search: ";
+                cin >> searchId;
+                found = 0;
+                for (i = 0; i < 10; i++) {
+                    if (employees[i].id == searchId) {
+                        cout << "Employee found! ID: " << employees[i].id << ", Name: " << employees[i].name << ", Salary: " << employees[i].salary << endl;
+                        found = 1;
+                        break;
+                    }
+                }
+                if (!found) {
+                    cout << "Employee with ID " << searchId << " not found.\n";
+                }
+                break;
+
+            case 3:
+                for (i = 0; i < 10; i++) {
+                    if (employees[i].salary < 30000) {
+                        increase = employees[i].salary * 0.10;
+                        employees[i].salary += increase;
+                    }
+                }
+                cout << "Salaries updated for employees earning less than 30,000.\n";
+                break;
+
+            case 4:
+                cout << "Exiting the program.\n";
+                break;
+
+            default:
+                cout << "Invalid choice. Please try again.\n";
+        }
+    } while (choice != 4);
+
+    return 0;
+}
+

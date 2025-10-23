@@ -1,0 +1,62 @@
+#include <iostream>
+using namespace std;
+
+struct item {
+    int id;
+    char name[10];
+    float cost;
+};
+
+int main() {
+    item list[8];
+    int i, j;
+    float sum = 0;
+    item a;
+
+    cout << "Enter the details of the 8 items" << endl;
+    for (i = 0; i < 8; i++) {
+        cout << "Enter ID: ";
+        cin >> list[i].id;
+        cout << "Enter Name: ";
+        cin >> list[i].name;
+        cout << "Enter cost: ";
+        cin >> list[i].cost;
+        sum += list[i].cost;
+    }
+
+    for (i = 0; i < 8 - 1; i++) {
+        for (j = 0; j < 8 - i - 1; j++) {
+            if (list[j].cost < list[j + 1].cost) {
+                a.id = list[j].id;
+                for (int k = 0; k < 10; k++) {
+                    a.name[k] = list[j].name[k];
+                }
+                a.cost = list[j].cost;
+
+                list[j].id = list[j + 1].id;
+                for (int k = 0; k < 10; k++) {
+                    list[j].name[k] = list[j + 1].name[k];
+                }
+                list[j].cost = list[j + 1].cost;
+
+                list[j + 1].id = a.id;
+                for (int k = 0; k < 10; k++) {
+                    list[j + 1].name[k] = a.name[k];
+                }
+                list[j + 1].cost = a.cost;
+            }
+        }
+    }
+
+    cout << "=== LIST OF ALL ITEMS IN DESCENDING ORDER ===" << endl;
+    for (i = 0; i < 8; i++) {
+        cout << "Item " << i + 1 << ":" << endl;
+        cout << " ID: " << list[i].id << endl;
+        cout << " Name: " << list[i].name << endl;
+        cout << " Cost: " << list[i].cost << endl;
+    }
+
+    cout << "Average cost of all items is " << sum / 8 << endl;
+    return 0;
+}
+

@@ -1,0 +1,64 @@
+#include <iostream>
+using namespace std;
+
+struct Marks {
+    float math;
+    float science;
+    float english;
+};
+
+struct Student {
+    int rollNo;
+    char name[50];
+    Marks marks;
+};
+
+int main() {
+    Student students[5];
+    float sumMarks, highestAvg = -1, lowestAvg = 101;
+    int highestIndex = -1, lowestIndex = -1;
+
+    for (int i = 0; i < 5; i++) {
+        cout << "Enter details for student " << i + 1 << ":" << endl;
+        cout << "Name: ";
+        cin >> students[i].name; 
+
+        cout << "Roll Number: ";
+        cin >> students[i].rollNo;
+
+        cout << "Math marks: ";
+        cin >> students[i].marks.math;
+
+        cout << "Science marks: ";
+        cin >> students[i].marks.science;
+
+        cout << "English marks: ";
+        cin >> students[i].marks.english;
+
+        sumMarks = students[i].marks.math + students[i].marks.science + students[i].marks.english;
+        float avgMarks = sumMarks / 3;
+
+        if (avgMarks > highestAvg) {
+            highestAvg = avgMarks;
+            highestIndex = i;
+        }
+
+        if (avgMarks < lowestAvg) {
+            lowestAvg = avgMarks;
+            lowestIndex = i;
+        }
+    }
+
+    cout << "\nStudent with the highest average marks: " << endl;
+    cout << "Roll No: " << students[highestIndex].rollNo << endl;
+    cout << "Name: " << students[highestIndex].name << endl;
+    cout << "Average Marks: " << highestAvg << endl;
+
+    cout << "\nStudent with the lowest average marks: " << endl;
+    cout << "Roll No: " << students[lowestIndex].rollNo << endl;
+    cout << "Name: " << students[lowestIndex].name << endl;
+    cout << "Average Marks: " << lowestAvg << endl;
+
+    return 0;
+}
+
